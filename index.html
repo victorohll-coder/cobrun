@@ -3,492 +3,541 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COB Run | Equipe de Corrida</title>
+
+  <title>COB Run | Assessoria de Corrida em Florianópolis</title>
+  <meta name="description" content="Assessoria esportiva de corrida em Florianópolis. Treinos em grupo na Beira-Mar, planilha individual, assessoria em provas e teste de VO₂ máximo. Coach Matheus Ohl." />
+  <meta name="theme-color" content="#050A12" />
+  <link rel="canonical" href="https://cobrun.com.br/" />
+
+  <!-- Open Graph: preview decente quando o link e compartilhado no WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cobrun.com.br/" />
+  <meta property="og:site_name" content="COB Run" />
+  <meta property="og:title" content="COB Run | Assessoria de Corrida em Florianópolis" />
+  <meta property="og:description" content="Superamos limites juntos. Treinos em grupo, planilha individual e assessoria em provas com o Coach Matheus Ohl." />
+  <!-- JPEG 1200x630: WhatsApp/Facebook nao geram preview a partir de WebP -->
+  <meta property="og:image" content="https://cobrun.com.br/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Equipe COB Run reunida no dia da prova" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="img/icon.png" />
+  <link rel="apple-touch-icon" href="img/icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="nav" id="navbar">
-    <div class="nav__container">
-      <a href="#hero" class="nav__logo">
-        <img src="img/logo.jpg" alt="COB Run" class="nav__logo-img" />
-      </a>
-      <ul class="nav__links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="planos.html">Planos</a></li>
-        <li><a href="vo2.html">VO₂ Máximo</a></li>
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="nav__cta">💬 Fale Conosco</a></li>
-      </ul>
-      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+<!-- ============ SPRITE DE ICONES ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-users" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </g>
+    <g id="i-clipboard" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="2" width="8" height="4" rx="1"/>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      <path d="M8 11h.01"/><path d="M12 11h4"/><path d="M8 16h.01"/><path d="M12 16h4"/>
+    </g>
+    <g id="i-trophy" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </g>
+    <g id="i-dumbbell" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3.5 9v6"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/>
+    </g>
+    <g id="i-leaf" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+    </g>
+    <g id="i-activity" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </g>
+    <g id="i-pulse" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+    </g>
+    <g id="i-check" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </g>
+    <g id="i-pin" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    </g>
+    <g id="i-phone" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+    </g>
+    <g id="i-mail" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </g>
+    <g id="i-calendar" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/>
+    </g>
+    <g id="i-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+    </g>
+    <g id="i-star" fill="currentColor" stroke="none">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </g>
+    <g id="i-instagram" fill="currentColor" stroke="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </g>
+    <g id="i-whatsapp" fill="currentColor" stroke="none">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </g>
+  </defs>
+</svg>
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="#sobre" class="mobile-link">Sobre</a></li>
-      <li><a href="#servicos" class="mobile-link">Serviços</a></li>
-      <li><a href="planos.html" class="mobile-link">Planos</a></li>
-      <li><a href="vo2.html" class="mobile-link">VO₂ Máximo</a></li>
-      <li><a href="#galeria" class="mobile-link">Galeria</a></li>
-      <li><a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="mobile-link">💬 Fale Conosco</a></li>
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="shell nav__row">
+    <a href="#hero" class="nav__logo" aria-label="COB Run — início">
+      <img src="img/logo.png" alt="COB Run" width="887" height="250" />
+    </a>
+    <ul class="nav__links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="planos.html">Planos</a></li>
+      <li><a href="vo2.html">VO₂ Máximo</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li>
+        <a class="nav__cta" target="_blank" rel="noopener"
+           href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!">
+          <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg> Fale Conosco
+        </a>
+      </li>
     </ul>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="planos.html">Planos</a></li>
+    <li><a href="vo2.html">VO₂ Máximo</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="speed hero__speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero__copy">
+    <p class="eyebrow reveal">Assessoria esportiva · Florianópolis</p>
+    <h1 class="reveal" data-d="1">Superamos<br/>limites <em>juntos</em></h1>
+    <p class="hero__lede reveal" data-d="2">
+      Treinamento de alto desempenho, comunidade apaixonada e resultados reais —
+      do primeiro quilômetro à linha de chegada.
+    </p>
+    <div class="hero__actions reveal" data-d="3">
+      <a class="btn btn--primary" target="_blank" rel="noopener"
+         href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!">
+        <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg> Quero fazer parte
+      </a>
+      <a class="btn btn--ghost" href="planos.html">Ver planos</a>
+    </div>
+    <div class="hero__stats reveal" data-d="4">
+      <div class="hero__stat"><b>100+</b><span>Atletas</span></div>
+      <div class="hero__stat"><b>25+</b><span>Corridas</span></div>
+      <div class="hero__stat"><b>24h</b><span>Suporte</span></div>
+    </div>
   </div>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero__bg">
-      <img src="img/equipe no dia da maratona.jpeg" alt="" class="hero__bg-photo" />
-      <div class="hero__overlay"></div>
-      <div class="hero__lines">
-        <div class="line line--1"></div>
-        <div class="line line--2"></div>
-        <div class="line line--3"></div>
+  <div class="hero__media">
+    <img src="img/opt/dupla-chuva.webp" alt="Dois atletas da COB Run correndo juntos sob chuva em uma prova de rua" width="1600" height="2400" fetchpriority="high" />
+  </div>
+
+  <a href="#sobre" class="hero__scroll" aria-label="Rolar para baixo"></a>
+</header>
+
+<!-- ============ FAIXA DE TREINOS ============ -->
+<div class="strip" aria-label="Agenda semanal de treinos">
+  <div class="strip__track">
+    <div class="strip__group">
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Terça · Beira-Mar Norte</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Quinta · Pista de Coqueiros</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Sábado · Beira-Mar Norte</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg> Todos os níveis</span>
+    </div>
+    <div class="strip__group" aria-hidden="true">
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Terça · Beira-Mar Norte</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Quinta · Pista de Coqueiros</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg> Sábado · Beira-Mar Norte</span>
+      <span class="strip__item"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg> Todos os níveis</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<section class="section sobre" id="sobre">
+  <div class="shell sobre__grid">
+    <div class="sobre__media reveal">
+      <div class="sobre__frame" id="slideshow">
+        <img class="is-active" src="img/opt/equipe-tenda.webp" alt="Equipe COB Run reunida sob a tenda no dia da prova" width="960" height="1280" loading="lazy" />
+        <img src="img/opt/equipe-maratona.webp" alt="Equipe COB Run no dia da maratona" width="960" height="1280" loading="lazy" />
+        <img src="img/opt/treino-1.webp" alt="Treino da equipe COB Run" width="1600" height="1067" loading="lazy" />
+        <img src="img/opt/prova-1.webp" alt="Atleta da COB Run em prova de rua" width="1600" height="2400" loading="lazy" />
+      </div>
+      <div class="sobre__badge">
+        <svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg>
+        <div><b>+100</b><span>Pódios conquistados</span></div>
       </div>
     </div>
-    <div class="hero__content">
-      <div class="hero__logo-wrap reveal">
-        <img src="img/logo.jpg" alt="COB Run" class="hero__logo-img" />
-      </div>
-      <p class="hero__subtitle reveal">
-        Superamos limites juntos. Treinamento de alto desempenho,<br/>
-        comunidade apaixonada e resultados reais.
+
+    <div class="sobre__text reveal" data-d="1">
+      <p class="eyebrow">Quem somos</p>
+      <h2 class="title">Uma equipe feita<br/>de <em>paixão e suor</em></h2>
+      <p class="sobre__desc">
+        A COB Run nasceu da vontade de unir pessoas que amam correr. Somos mais do que uma equipe —
+        somos uma família que se apoia em cada quilômetro, desde a primeira passada até a linha de chegada.
       </p>
-      <div class="hero__actions reveal">
-        <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="btn btn--primary">💬 Quero Fazer Parte</a>
-        <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="btn btn--outline">Fale com a Gente</a>
+      <p class="sobre__desc">
+        Com treinadores especializados e um método próprio de desenvolvimento, levamos cada atleta ao seu
+        máximo potencial, independente do nível — iniciante ou veterano.
+      </p>
+
+      <div class="coach">
+        <img src="img/opt/coach-matheus.webp" alt="Coach Matheus Ohl" width="480" height="480" loading="lazy" />
+        <div>
+          <b>Coach Matheus Ohl</b>
+          <span>Treinador responsável da COB Run</span>
+        </div>
       </div>
-      <div class="hero__stats reveal">
-        <div class="hero__stat">
-          <span class="hero__stat-num">100+</span>
-          <span class="hero__stat-label">Atletas</span>
+
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Treinos personalizados por nível</li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Assessoria nutricional e de performance</li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Comunidade ativa e acolhedora</li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Calendário completo de competições</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICOS ============ -->
+<section class="section servicos" id="servicos">
+  <div class="shell">
+    <div class="servicos__head reveal">
+      <div>
+        <p class="eyebrow">O que oferecemos</p>
+        <h2 class="title">Tudo para<br/>sua <em>evolução</em></h2>
+      </div>
+      <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="cards">
+      <article class="card card--wide reveal">
+        <div class="card__body">
+          <div>
+            <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></div>
+            <h3>Treinos em grupo</h3>
+            <p>Sessões presenciais com atletas de todos os níveis, guiadas pelo Coach Matheus Ohl.<br/>Energia coletiva que faz você ir além.</p>
+          </div>
+          <div class="agenda">
+            <div class="agenda__day"><b>Terça</b><span>Beira-Mar Norte</span></div>
+            <div class="agenda__day"><b>Quinta</b><span>Pista de Coqueiros</span></div>
+            <div class="agenda__day"><b>Sábado</b><span>Beira-Mar Norte</span></div>
+          </div>
         </div>
-        <div class="hero__stat-divider"></div>
-        <div class="hero__stat">
-          <span class="hero__stat-num">25+</span>
-          <span class="hero__stat-label">Corridas</span>
-        </div>
-        <div class="hero__stat-divider"></div>
-        <div class="hero__stat">
-          <span class="hero__stat-num">24h</span>
-          <span class="hero__stat-label">Suporte</span>
-        </div>
+      </article>
+
+      <article class="card reveal" data-d="1">
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></div>
+        <h3>Planilha individual</h3>
+        <p>100% personalizada para seu objetivo e condicionamento atual.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg></div>
+        <h3>Assessoria em provas</h3>
+        <p>Estratégia, pace e suporte da equipe no dia da corrida.</p>
+      </article>
+
+      <article class="card reveal" data-d="1">
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-dumbbell"/></svg></div>
+        <h3>Fortalecimento</h3>
+        <p>Previna lesões e potencialize sua performance.</p>
+      </article>
+
+      <article class="card reveal" data-d="2">
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-leaf"/></svg></div>
+        <h3>Nutrição esportiva</h3>
+        <p>Alimente-se certo para render mais e recuperar melhor.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-activity"/></svg></div>
+        <h3>Training Peaks</h3>
+        <p>Métricas, cargas e progresso em tempo real com o coach.</p>
+      </article>
+
+      <article class="card card--vo2 reveal" data-d="1">
+        <span class="card__tag">Clínica COB</span>
+        <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-pulse"/></svg></div>
+        <h3>Teste de VO₂ máximo</h3>
+        <p>Análise científica da sua capacidade aeróbica individual.</p>
+        <a href="vo2.html" class="card__link">Saiba mais <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <div class="servicos__cta reveal">
+      <a class="btn btn--wa" target="_blank" rel="noopener"
+         href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!">
+        <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg> Falar no WhatsApp
+      </a>
+      <a class="btn btn--ghost" href="planos.html">Ver planos e preços <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMEROS ============ -->
+<section class="numeros">
+  <div class="shell numeros__grid">
+    <div class="num reveal"><b><span class="count" data-to="100">0</span><i>+</i></b><span>Atletas ativos</span></div>
+    <div class="num reveal" data-d="1"><b><span class="count" data-to="25">0</span><i>+</i></b><span>Corridas em Floripa</span></div>
+    <div class="num reveal" data-d="2"><b><span class="count" data-to="100">0</span><i>+</i></b><span>Pódios conquist.</span></div>
+    <div class="num reveal" data-d="3"><b><span class="count" data-to="24">0</span><i>h</i></b><span>Suporte diário</span></div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="section galeria" id="galeria">
+  <div class="shell">
+    <div class="servicos__head reveal">
+      <div>
+        <p class="eyebrow">Momentos</p>
+        <h2 class="title">Nossa <em>galeria</em></h2>
       </div>
     </div>
-    <a href="#sobre" class="hero__scroll" aria-label="Rolar para baixo">
-      <div class="hero__scroll-icon"></div>
-    </a>
-  </section>
 
-  <!-- SOBRE -->
-  <section class="sobre" id="sobre">
-    <div class="container">
-      <div class="sobre__grid">
-        <div class="sobre__visual reveal">
-          <div class="sobre__img-wrap" id="sobreSlideshow">
-            <img src="img/IMG_9851.JPG"                  alt="COB Run" class="sobre__slide sobre__slide--active" />
-            <img src="img/equipe no dia da maratona.jpeg" alt="COB Run" class="sobre__slide" />
-            <img src="img/equipe .jpeg"                   alt="COB Run" class="sobre__slide" />
-            <img src="img/HHA25TRE3011.jpg"               alt="COB Run" class="sobre__slide" />
-            <img src="img/PAVI12886622707430.jpg"         alt="COB Run" class="sobre__slide" />
-            <img src="img/RFAO194840225011189.jpg"        alt="COB Run" class="sobre__slide" />
-          </div>
-          <div class="sobre__badge reveal">
-            <span class="sobre__badge-icon">🏅</span>
-            <div>
-              <strong>+100</strong>
-              <span>Pódios conquistados</span>
-            </div>
-          </div>
-        </div>
+    <div class="mosaic">
+      <figure class="shot shot--tall reveal">
+        <img src="img/opt/equipe-tenda.webp" alt="Equipe COB Run reunida sob a tenda no dia da prova" width="960" height="1280" loading="lazy" />
+        <figcaption>Nossa equipe</figcaption>
+      </figure>
+      <figure class="shot shot--wide reveal" data-d="1">
+        <img src="img/opt/cris25mmfd00922.webp" alt="Atleta correndo com a Ponte Hercílio Luz ao fundo" width="1600" height="1067" loading="lazy" />
+        <figcaption>Ponte Hercílio Luz</figcaption>
+      </figure>
+      <figure class="shot shot--tall reveal" data-d="2">
+        <img src="img/opt/eito66688136462.webp" alt="Atleta correndo no fim de tarde em Florianópolis" width="1600" height="2400" loading="lazy" />
+        <figcaption>Fim de tarde</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="img/opt/treino-1.webp" alt="Treino da equipe COB Run" width="1600" height="1067" loading="lazy" />
+        <figcaption>Treino de equipe</figcaption>
+      </figure>
+      <figure class="shot reveal" data-d="1">
+        <img src="img/opt/buru25mif10215.webp" alt="Chegada da prova" width="1600" height="1067" loading="lazy" />
+        <figcaption>Linha de chegada</figcaption>
+      </figure>
+      <figure class="shot shot--wide reveal">
+        <img src="img/opt/ieda25mif07510.webp" alt="Atleta chegando com o público vibrando" width="1600" height="1067" loading="lazy" />
+        <figcaption>Chegando juntos</figcaption>
+      </figure>
+      <figure class="shot reveal" data-d="1">
+        <img src="img/opt/prova-1.webp" alt="Atleta da COB Run em dia de prova" width="1600" height="2400" loading="lazy" />
+        <figcaption>Dia de prova</figcaption>
+      </figure>
+      <figure class="shot reveal" data-d="2">
+        <img src="img/opt/magnus238428.webp" alt="Atleta em ritmo forte na avenida" width="1600" height="2400" loading="lazy" />
+        <figcaption>Ritmo forte</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-        <div class="sobre__text reveal">
-          <p class="section-tag">Quem somos</p>
-          <h2 class="section-title">Uma equipe feita<br/>de <span>paixão e suor</span></h2>
-          <p class="sobre__desc">
-            A COB Run nasceu da vontade de unir pessoas que amam correr. Somos mais do que uma equipe — somos uma família que se apoia em cada quilômetro, desde a primeira passada até a linha de chegada.
-          </p>
-          <p class="sobre__desc">
-            Com treinadores especializados e um método próprio de desenvolvimento, levamos cada atleta ao seu máximo potencial, independente do nível — iniciante ou veterano.
-          </p>
-          <div class="sobre__coach">
-            <img src="img/matheus ohl coach.jpeg" alt="Coach Matheus Ohl" class="sobre__coach-photo" />
-            <div class="sobre__coach-info">
-              <strong>Coach Matheus Ohl</strong>
-              <span>Treinador responsável da COB Run</span>
-            </div>
-          </div>
-          <ul class="sobre__list">
-            <li>
-              <span class="sobre__list-icon">✓</span>
-              Treinos personalizados por nível
-            </li>
-            <li>
-              <span class="sobre__list-icon">✓</span>
-              Assessoria nutricional e de performance
-            </li>
-            <li>
-              <span class="sobre__list-icon">✓</span>
-              Comunidade ativa e acolhedora
-            </li>
-            <li>
-              <span class="sobre__list-icon">✓</span>
-              Calendário completo de competições
-            </li>
-          </ul>
-        </div>
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="section depos">
+  <div class="shell">
+    <div class="servicos__head reveal">
+      <div>
+        <p class="eyebrow">Depoimentos</p>
+        <h2 class="title">O que dizem<br/>nossos <em>atletas</em></h2>
       </div>
     </div>
-  </section>
 
-  <!-- SERVIÇOS -->
-  <section class="servicos" id="servicos">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-tag">O que oferecemos</p>
-        <h2 class="section-title">Tudo para sua <span>evolução</span></h2>
-      </div>
-      <div class="servicos__layout">
-
-        <!-- Treinos em grupo — card principal destacado -->
-        <div class="servicos__main reveal">
-          <div class="card card--main">
-            <div class="card__icon">🏃</div>
-            <h3 class="card__title">Treinos em Grupo</h3>
-            <p class="card__desc">Sessões presenciais com atletas de todos os níveis, guiadas pelo Coach Matheus Ohl. Energia coletiva que faz você ir além.</p>
-            <ul class="card__schedule">
-              <li><span class="card__day">Terça</span> Beira-Mar Norte</li>
-              <li><span class="card__day">Quinta</span> Pista de Coqueiros</li>
-              <li><span class="card__day">Sábado</span> Beira-Mar Norte</li>
-            </ul>
-          </div>
+    <div class="depos__grid">
+      <blockquote class="depo reveal">
+        <div class="depo__stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>
         </div>
+        <p>“Entrei sem experiência e em 6 meses completei meus primeiros 10km. A COB Run mudou minha vida!”</p>
+        <footer class="depo__by"><div class="depo__av">L</div><div><b>Luciana R.</b><span>Atleta há 2 anos</span></div></footer>
+      </blockquote>
 
-        <!-- Demais serviços — grid compacto -->
-        <div class="servicos__extras">
-          <div class="servico-item reveal">
-            <span class="servico-item__icon">📊</span>
-            <div>
-              <h4>Planilha Individual</h4>
-              <p>100% personalizada para seu objetivo e condicionamento atual</p>
-            </div>
-          </div>
-          <div class="servico-item reveal">
-            <span class="servico-item__icon">🏅</span>
-            <div>
-              <h4>Assessoria em Provas</h4>
-              <p>Estratégia, pace e suporte da equipe no dia da corrida</p>
-            </div>
-          </div>
-          <div class="servico-item reveal">
-            <span class="servico-item__icon">💪</span>
-            <div>
-              <h4>Fortalecimento</h4>
-              <p>Previna lesões e potencialize sua performance</p>
-            </div>
-          </div>
-          <div class="servico-item reveal">
-            <span class="servico-item__icon">🥗</span>
-            <div>
-              <h4>Nutrição Esportiva</h4>
-              <p>Alimente-se certo para render mais e recuperar melhor</p>
-            </div>
-          </div>
-          <div class="servico-item reveal">
-            <span class="servico-item__icon">📱</span>
-            <div>
-              <h4>Training Peaks</h4>
-              <p>Métricas, cargas e progresso em tempo real com o coach</p>
-            </div>
-          </div>
-          <div class="servico-item servico-item--highlight reveal">
-            <span class="servico-item__icon">🫁</span>
-            <div>
-              <h4>Teste de VO₂ Máximo <span class="servico-item__tag">Clínica COB</span></h4>
-              <p>Análise científica da sua capacidade aeróbica individual</p>
-              <a href="vo2.html" class="servico-item__link">Saiba mais →</a>
-            </div>
-          </div>
+      <blockquote class="depo reveal" data-d="1">
+        <div class="depo__stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>
         </div>
-      </div>
-      <div class="servicos__cta reveal">
-        <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="btn btn--primary servicos__wa-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          Falar no WhatsApp
+        <p>“Os treinadores são incríveis. A planilha personalizada me ajudou a bater meu recorde pessoal nos 10km!”</p>
+        <footer class="depo__by"><div class="depo__av">R</div><div><b>Rafael M.</b><span>Atleta há 3 anos</span></div></footer>
+      </blockquote>
+
+      <blockquote class="depo reveal" data-d="2">
+        <div class="depo__stars" aria-label="5 de 5 estrelas">
+          <svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>
+        </div>
+        <p>“Mais que uma equipe, uma família. O apoio nos treinos e nas provas faz toda a diferença. Recomendo muito!”</p>
+        <footer class="depo__by"><div class="depo__av">J</div><div><b>Juliana C.</b><span>Atleta há 1 ano</span></div></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="section contato" id="contato">
+  <div class="shell contato__grid">
+    <div class="reveal">
+      <p class="eyebrow">Contato</p>
+      <h2 class="title">Vamos correr<br/><em>juntos?</em></h2>
+      <p class="contato__desc">
+        Entre em contato e descubra como a COB Run pode transformar a sua corrida. Respondemos em até 24h.
+      </p>
+
+      <ul class="infos">
+        <li>
+          <svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>
+          <span>Av. Madre Benvenuta, 943, Santa Mônica<br/>Florianópolis – SC</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>
+          <a target="_blank" rel="noopener" href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!">(48) 99677-6817 · Fale pelo WhatsApp</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+          <a href="mailto:cobclinica21@gmail.com">cobclinica21@gmail.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg>
+          <a target="_blank" rel="noopener" href="https://instagram.com/cobrun.assessoria">@cobrun.assessoria</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><use href="#i-users"/></svg>
+          <span><strong>Coach:</strong> Matheus Ohl</span>
+        </li>
+      </ul>
+
+      <div class="socials">
+        <a class="social" target="_blank" rel="noopener" href="https://instagram.com/cobrun.assessoria" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg>
         </a>
-        <a href="planos.html" class="btn btn--outline servicos__wa-btn">
-          Ver Planos e Preços →
+        <a class="social" target="_blank" rel="noopener" href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
         </a>
       </div>
     </div>
-  </section>
 
-  <!-- NÚMEROS -->
-  <section class="numeros" id="numeros">
-    <div class="numeros__bg"></div>
-    <div class="container">
-      <div class="numeros__grid">
-        <div class="numero reveal">
-          <span class="numero__val" data-target="100">0</span>
-          <span class="numero__plus">+</span>
-          <span class="numero__label">Atletas ativos</span>
-        </div>
-        <div class="numero reveal">
-          <span class="numero__val" data-target="25">0</span>
-          <span class="numero__plus">+</span>
-          <span class="numero__label">Corridas em Floripa</span>
-        </div>
-        <div class="numero reveal">
-          <span class="numero__val" data-target="100">0</span>
-          <span class="numero__plus">+</span>
-          <span class="numero__label">Pódios conquist.</span>
-        </div>
-        <div class="numero reveal">
-          <span class="numero__val" data-target="24">0</span>
-          <span class="numero__plus">h</span>
-          <span class="numero__label">Suporte diário</span>
+    <form class="form reveal" data-d="1" action="https://formsubmit.co/cobclinica21@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Novo contato pelo site COB Run!" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://cobrun.com.br/obrigado.html" />
+
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+      </div>
+      <div class="field">
+        <label for="telefone">WhatsApp</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(48) 99999-9999" />
+      </div>
+      <div class="field">
+        <label for="nivel">Seu nível</label>
+        <select id="nivel" name="nivel">
+          <option value="">Selecione...</option>
+          <option value="iniciante">Iniciante</option>
+          <option value="intermediario">Intermediário</option>
+          <option value="avancado">Avançado</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Me conte sobre seus objetivos..."></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Enviar mensagem</button>
+      <p class="form__note">Respondemos em até 24 horas.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__logo" src="img/logo.png" alt="COB Run" width="887" height="250" loading="lazy" />
+        <p class="footer__tagline">Correndo juntos,<br/>chegando mais longe.</p>
+        <p class="footer__addr">
+          <svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>
+          Av. Madre Benvenuta, 943<br/>Santa Mônica · Florianópolis – SC
+        </p>
+      </div>
+
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="planos.html">Planos</a></li>
+          <li><a href="vo2.html">VO₂ Máximo</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Treinos em Grupo</a></li>
+          <li><a href="#servicos">Planilha Individual</a></li>
+          <li><a href="#servicos">Assessoria em Provas</a></li>
+          <li><a href="#servicos">Nutrição Esportiva</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Redes sociais</h4>
+        <div class="socials">
+          <a class="social" target="_blank" rel="noopener" href="https://instagram.com/cobrun.assessoria" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg>
+          </a>
+          <a class="social" target="_blank" rel="noopener" href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+          </a>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- GALERIA -->
-  <section class="galeria" id="galeria">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-tag">Momentos</p>
-        <h2 class="section-title">Nossa <span>galeria</span></h2>
-      </div>
-      <div class="galeria__grid reveal">
-        <!-- col 1, rows 1-2 (tall) -->
-        <div class="galeria__item galeria__item--large">
-          <img src="img/equipe no dia da maratona.jpeg" alt="Equipe COB Run na maratona" class="galeria__photo" />
-          <div class="galeria__caption">Dia de prova 🏁</div>
-        </div>
-        <!-- col 2, row 1 -->
-        <div class="galeria__item">
-          <img src="img/equipe .jpeg" alt="Equipe COB Run" class="galeria__photo" />
-          <div class="galeria__caption">Nossa equipe 👥</div>
-        </div>
-        <!-- col 3, row 1 -->
-        <div class="galeria__item">
-          <img src="img/matheus ohl coach.jpeg" alt="Coach Matheus Ohl" class="galeria__photo" />
-          <div class="galeria__caption">Coach Matheus Ohl 🏃</div>
-        </div>
-        <!-- col 2, row 2 -->
-        <div class="galeria__item">
-          <img src="img/PAVI12886622707430.jpg" alt="COB Run em ação" class="galeria__photo" />
-          <div class="galeria__caption">Superando limites 💪</div>
-        </div>
-        <!-- col 3, row 2 -->
-        <div class="galeria__item">
-          <img src="img/HHA25TRE3011.jpg" alt="COB Run treino" class="galeria__photo" />
-          <div class="galeria__caption">Treino em equipe 🤝</div>
-        </div>
-        <!-- cols 1-2, row 3 (wide) -->
-        <div class="galeria__item galeria__item--wide">
-          <img src="img/RFAO194840225011189.jpg" alt="COB Run corrida" class="galeria__photo" />
-          <div class="galeria__caption">Chegando juntos 🏆</div>
-        </div>
-        <!-- col 3, row 3 -->
-        <div class="galeria__item">
-          <img src="img/IMG_9851.JPG" alt="COB Run" class="galeria__photo" />
-          <div class="galeria__caption">COB Run 🔵</div>
-        </div>
-      </div>
+    <div class="footer__bottom">
+      <p>© <span id="ano">2026</span> COB Run. Todos os direitos reservados.</p>
+      <p>Florianópolis · Santa Catarina</p>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- DEPOIMENTOS -->
-  <section class="depoimentos">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-tag">Depoimentos</p>
-        <h2 class="section-title">O que dizem nossos <span>atletas</span></h2>
-      </div>
-      <div class="depoimentos__grid">
-        <div class="depoimento reveal">
-          <div class="depoimento__stars">★★★★★</div>
-          <p class="depoimento__text">"Entrei sem experiência e em 6 meses completei meus primeiros 10km. A COB Run mudou minha vida!"</p>
-          <div class="depoimento__autor">
-            <div class="depoimento__avatar">L</div>
-            <div>
-              <strong>Luciana R.</strong>
-              <span>Atleta há 2 anos</span>
-            </div>
-          </div>
-        </div>
-        <div class="depoimento reveal">
-          <div class="depoimento__stars">★★★★★</div>
-          <p class="depoimento__text">"Os treinadores são incríveis. A planilha personalizada me ajudou a bater meu recorde pessoal nos 10km!"</p>
-          <div class="depoimento__autor">
-            <div class="depoimento__avatar">R</div>
-            <div>
-              <strong>Rafael M.</strong>
-              <span>Atleta há 3 anos</span>
-            </div>
-          </div>
-        </div>
-        <div class="depoimento reveal">
-          <div class="depoimento__stars">★★★★★</div>
-          <p class="depoimento__text">"Mais que uma equipe, uma família. O apoio nos treinos e nas provas faz toda a diferença. Recomendo muito!"</p>
-          <div class="depoimento__autor">
-            <div class="depoimento__avatar">J</div>
-            <div>
-              <strong>Juliana C.</strong>
-              <span>Atleta há 1 ano</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<a class="wa-float" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp"
+   href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!">
+  <svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg>
+  <span class="wa-float__label">Fale Conosco</span>
+</a>
 
-  <!-- CONTATO -->
-  <section class="contato" id="contato">
-    <div class="container">
-      <div class="contato__grid">
-        <div class="contato__info reveal">
-          <p class="section-tag">Contato</p>
-          <h2 class="section-title">Vamos correr<br/><span>juntos?</span></h2>
-          <p class="contato__desc">Entre em contato e descubra como a COB Run pode transformar a sua corrida. Respondemos em até 24h.</p>
-          <ul class="contato__list">
-            <li>
-              <span class="contato__icon">📍</span>
-              <span>Av. Madre Benvenuta, 943, Santa Mônica<br/>Florianópolis – SC</span>
-            </li>
-            <li>
-              <span class="contato__icon">📞</span>
-              <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="contato__wa-link">
-                (48) 99677-6817 · Fale pelo WhatsApp →
-              </a>
-            </li>
-            <li>
-              <span class="contato__icon">📧</span>
-              <a href="mailto:cobclinica21@gmail.com" class="contato__wa-link">cobclinica21@gmail.com</a>
-            </li>
-            <li>
-              <span class="contato__icon">📸</span>
-              <a href="https://instagram.com/cobrun.assessoria" target="_blank" class="contato__wa-link">@cobrun.assessoria</a>
-            </li>
-            <li>
-              <span class="contato__icon">🏃</span>
-              <span><strong>Coach:</strong> Matheus Ohl</span>
-            </li>
-          </ul>
-          <div class="contato__social">
-            <a href="https://instagram.com/cobrun.assessoria" target="_blank" class="social-btn" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="social-btn" aria-label="WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <form class="contato__form reveal" id="contactForm"
-              action="https://formsubmit.co/cobclinica21@gmail.com"
-              method="POST">
-          <!-- FormSubmit config -->
-          <input type="hidden" name="_subject" value="Novo contato pelo site COB Run!" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value="https://cobrun.com.br/obrigado.html" />
-
-          <div class="form__group">
-            <label for="nome">Nome completo</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
-          </div>
-          <div class="form__group">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="seu@email.com" required />
-          </div>
-          <div class="form__group">
-            <label for="telefone">WhatsApp / Telefone</label>
-            <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" />
-          </div>
-          <div class="form__group">
-            <label for="nivel">Seu nível de corrida</label>
-            <select id="nivel" name="nivel">
-              <option value="">Selecione...</option>
-              <option value="iniciante">Iniciante</option>
-              <option value="intermediario">Intermediário</option>
-              <option value="avancado">Avançado</option>
-            </select>
-          </div>
-          <div class="form__group form__group--full">
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Me conte sobre seus objetivos..."></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Enviar Mensagem 🚀</button>
-          <p class="form__note">Respondemos em até 24 horas!</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <img src="img/logo.jpg" alt="COB Run" class="footer__logo-img" />
-          <p>Correndo juntos,<br/>chegando mais longe.</p>
-          <p class="footer__address">📍 Av. Madre Benvenuta, 943<br/>Santa Mônica · Florianópolis – SC</p>
-        </div>
-        <div class="footer__links">
-          <h4>Links</h4>
-          <ul>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="planos.html">Planos</a></li>
-            <li><a href="vo2.html">VO₂ Máximo</a></li>
-            <li><a href="#galeria">Galeria</a></li>
-            <li><a href="#contato">Contato</a></li>
-          </ul>
-        </div>
-        <div class="footer__links">
-          <h4>Serviços</h4>
-          <ul>
-            <li><a href="#servicos">Treinos em Grupo</a></li>
-            <li><a href="#servicos">Planilha Individual</a></li>
-            <li><a href="#servicos">Assessoria em Provas</a></li>
-            <li><a href="#servicos">Nutrição Esportiva</a></li>
-          </ul>
-        </div>
-        <div class="footer__social-col">
-          <h4>Redes Sociais</h4>
-          <div class="footer__social">
-            <a href="https://instagram.com/cobrun.assessoria" target="_blank" class="social-btn social-btn--sm" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="social-btn social-btn--sm" aria-label="WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2024 COB Run. Todos os direitos reservados.</p>
-        <p>Feito com ❤️ para corredores</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- WHATSAPP FLUTUANTE -->
-  <a href="https://wa.me/5548996776817?text=Olá%2C%20gostaria%20de%20saber%20mais%20informações%20sobre%20a%20COB%20Run!" target="_blank" class="whatsapp-float" aria-label="Fale pelo WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    <span class="whatsapp-float__label">Fale Conosco</span>
-  </a>
-
-  <script src="script.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
