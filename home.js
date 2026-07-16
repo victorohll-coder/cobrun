@@ -132,7 +132,10 @@
       { src: 'img/opt/prova-1.webp',       pos: '12%', alt: 'Atleta da COB Run em dia de prova',                           cap: 'Foco total' },
       { src: 'img/opt/magnus238428.webp',  pos: '15%', alt: 'Atleta em ritmo forte na avenida',                            cap: 'Ritmo forte' },
       { src: 'img/opt/fsul2mflr16855.webp', pos: '40%', alt: 'Atleta cruzando a linha de chegada',                         cap: 'Reta final' },
-      { src: 'img/opt/equipe-maratona.webp', pos: '45%', alt: 'Equipe COB Run no dia da maratona',                         cap: 'Dia de maratona' }
+      { src: 'img/opt/equipe-maratona.webp', pos: '45%', alt: 'Equipe COB Run no dia da maratona',                         cap: 'Dia de maratona' },
+      { src: 'img/opt/g-trapiche.webp',    pos: '22%', alt: 'Atleta da COB Run correndo na orla, com o trapiche ao fundo', cap: 'Beira-mar' },
+      { src: 'img/opt/g-orla.webp',        pos: '12%', alt: 'Atleta da COB Run correndo com o mar ao fundo',               cap: 'Amanhecer na orla' },
+      { src: 'img/opt/g-dupla-noite.webp', pos: '15%', alt: 'Dupla da COB Run em treino noturno',                          cap: 'Treino da noite' }
     ];
 
     var cells = Array.prototype.slice.call(mosaic.querySelectorAll('.shot'));
