@@ -863,9 +863,8 @@ a   { color: inherit; text-decoration: none; }
   object-fit: cover;
   transition: transform 0.7s var(--ease), opacity 0.4s ease;
 }
-/* Fotos retrato em celula achatada: o crop central do object-fit corta as
-   cabecas. Ancora o recorte na faixa dos rostos (terco superior). */
-.shot--face img { object-position: center 15%; }
+/* O recorte de cada foto e ancorado na faixa dos rostos via
+   object-position inline (no HTML inicial e no home.js a cada troca). */
 
 /* setas da galeria — passam as fotos manualmente */
 .galeria__nav { display: flex; gap: 10px; }
