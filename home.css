@@ -861,11 +861,29 @@ a   { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.7s var(--ease), opacity 0.4s ease;
 }
 /* Fotos retrato em celula achatada: o crop central do object-fit corta as
    cabecas. Ancora o recorte na faixa dos rostos (terco superior). */
 .shot--face img { object-position: center 15%; }
+
+/* setas da galeria — passam as fotos manualmente */
+.galeria__nav { display: flex; gap: 10px; }
+.galeria__btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-2);
+  color: var(--fog);
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              transform 0.25s var(--ease);
+}
+.galeria__btn svg { width: 20px; height: 20px; }
+.galeria__btn:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+.galeria__btn:active { transform: scale(0.94); }
 .shot:hover img { transform: scale(1.07); }
 .shot figcaption {
   position: absolute;
