@@ -109,28 +109,30 @@
      Setas passam manual; hover pausa; fora da tela nao roda. */
   var mosaic = document.querySelector('.mosaic');
   if (mosaic) {
-    // acervo completo — as 10 iniciais NA ORDEM DO HTML + 10 extras
+    // acervo completo — as 10 iniciais NA ORDEM DO HTML + 10 extras.
+    // pos = altura (em %) da faixa dos rostos na foto: o object-position
+    // ancora o recorte ali, pra nunca cortar cabeca em celula achatada.
     var POOL = [
-      { src: 'img/opt/g-trio.webp',        alt: 'Três atletas da COB Run correndo lado a lado na orla',            cap: 'Juntos no ritmo' },
-      { src: 'img/opt/g-porsol.webp',      alt: 'Atleta da COB Run correndo na orla ao entardecer',                cap: 'Hora dourada' },
-      { src: 'img/opt/g-comemora.webp',    alt: 'Atleta da COB Run comemorando de braços erguidos',                cap: 'Chegada', face: true },
-      { src: 'img/opt/g-cachorro.webp',    alt: 'Atleta da COB Run com seu cão ao lado da bandeira da equipe',     cap: 'Da família' },
-      { src: 'img/opt/g-grupo.webp',       alt: 'Equipe COB Run reunida no dia da prova',                          cap: 'Nossa turma' },
-      { src: 'img/opt/g-medalhas.webp',    alt: 'Duas atletas da COB Run exibindo suas medalhas',                  cap: 'Conquista', face: true },
-      { src: 'img/opt/g-noturno.webp',     alt: 'Atleta da COB Run em treino noturno',                             cap: 'Treino noturno' },
-      { src: 'img/opt/g-dupla.webp',       alt: 'Dupla da COB Run correndo lado a lado ao entardecer',             cap: 'Lado a lado', face: true },
-      { src: 'img/opt/g-coracao.webp',     alt: 'Atleta da COB Run fazendo coração com as mãos',                   cap: 'Feito com amor', face: true },
-      { src: 'img/opt/g-thiago.webp',      alt: 'Atleta da COB Run em dia de prova',                               cap: 'Dia de prova', face: true },
-      { src: 'img/opt/equipe-tenda.webp',  alt: 'Equipe COB Run reunida sob a tenda no dia da prova',              cap: 'Nossa equipe' },
-      { src: 'img/opt/cris25mmfd00922.webp', alt: 'Atleta correndo com a Ponte Hercílio Luz ao fundo',             cap: 'Ponte Hercílio Luz' },
-      { src: 'img/opt/eito66688136462.webp', alt: 'Atleta correndo no fim de tarde em Florianópolis',              cap: 'Fim de tarde', face: true },
-      { src: 'img/opt/treino-1.webp',      alt: 'Treino da equipe COB Run',                                        cap: 'Treino de equipe' },
-      { src: 'img/opt/buru25mif10215.webp', alt: 'Chegada da prova',                                               cap: 'Linha de chegada' },
-      { src: 'img/opt/ieda25mif07510.webp', alt: 'Atleta chegando com o público vibrando',                         cap: 'Chegando juntos' },
-      { src: 'img/opt/prova-1.webp',       alt: 'Atleta da COB Run em dia de prova',                               cap: 'Foco total', face: true },
-      { src: 'img/opt/magnus238428.webp',  alt: 'Atleta em ritmo forte na avenida',                                cap: 'Ritmo forte', face: true },
-      { src: 'img/opt/fsul2mflr16855.webp', alt: 'Atleta cruzando a linha de chegada',                             cap: 'Reta final' },
-      { src: 'img/opt/equipe-maratona.webp', alt: 'Equipe COB Run no dia da maratona',                             cap: 'Dia de maratona' }
+      { src: 'img/opt/g-trio.webp',        pos: '22%', alt: 'Três atletas da COB Run correndo lado a lado na orla',        cap: 'Juntos no ritmo' },
+      { src: 'img/opt/g-porsol.webp',      pos: '30%', alt: 'Atleta da COB Run correndo na orla ao entardecer',            cap: 'Hora dourada' },
+      { src: 'img/opt/g-comemora.webp',    pos: '15%', alt: 'Atleta da COB Run comemorando de braços erguidos',            cap: 'Chegada' },
+      { src: 'img/opt/g-cachorro.webp',    pos: '30%', alt: 'Atleta da COB Run com seu cão ao lado da bandeira da equipe', cap: 'Da família' },
+      { src: 'img/opt/g-grupo.webp',       pos: '45%', alt: 'Equipe COB Run reunida no dia da prova',                      cap: 'Nossa turma' },
+      { src: 'img/opt/g-medalhas.webp',    pos: '12%', alt: 'Duas atletas da COB Run exibindo suas medalhas',              cap: 'Conquista' },
+      { src: 'img/opt/g-noturno.webp',     pos: '28%', alt: 'Atleta da COB Run em treino noturno',                         cap: 'Treino noturno' },
+      { src: 'img/opt/g-dupla.webp',       pos: '18%', alt: 'Dupla da COB Run correndo lado a lado ao entardecer',         cap: 'Lado a lado' },
+      { src: 'img/opt/g-coracao.webp',     pos: '10%', alt: 'Atleta da COB Run fazendo coração com as mãos',               cap: 'Feito com amor' },
+      { src: 'img/opt/g-thiago.webp',      pos: '10%', alt: 'Atleta da COB Run em dia de prova',                           cap: 'Dia de prova' },
+      { src: 'img/opt/equipe-tenda.webp',  pos: '40%', alt: 'Equipe COB Run reunida sob a tenda no dia da prova',          cap: 'Nossa equipe' },
+      { src: 'img/opt/cris25mmfd00922.webp', pos: '30%', alt: 'Atleta correndo com a Ponte Hercílio Luz ao fundo',         cap: 'Ponte Hercílio Luz' },
+      { src: 'img/opt/eito66688136462.webp', pos: '12%', alt: 'Atleta correndo no fim de tarde em Florianópolis',          cap: 'Fim de tarde' },
+      { src: 'img/opt/treino-1.webp',      pos: '35%', alt: 'Treino da equipe COB Run',                                    cap: 'Treino de equipe' },
+      { src: 'img/opt/buru25mif10215.webp', pos: '40%', alt: 'Chegada da prova',                                           cap: 'Linha de chegada' },
+      { src: 'img/opt/ieda25mif07510.webp', pos: '25%', alt: 'Atleta chegando com o público vibrando',                     cap: 'Chegando juntos' },
+      { src: 'img/opt/prova-1.webp',       pos: '12%', alt: 'Atleta da COB Run em dia de prova',                           cap: 'Foco total' },
+      { src: 'img/opt/magnus238428.webp',  pos: '15%', alt: 'Atleta em ritmo forte na avenida',                            cap: 'Ritmo forte' },
+      { src: 'img/opt/fsul2mflr16855.webp', pos: '40%', alt: 'Atleta cruzando a linha de chegada',                         cap: 'Reta final' },
+      { src: 'img/opt/equipe-maratona.webp', pos: '45%', alt: 'Equipe COB Run no dia da maratona',                         cap: 'Dia de maratona' }
     ];
 
     var cells = Array.prototype.slice.call(mosaic.querySelectorAll('.shot'));
@@ -151,7 +153,7 @@
         setTimeout(function () {
           img.src = item.src;
           img.alt = item.alt;
-          fig.classList.toggle('shot--face', !!item.face);
+          img.style.objectPosition = 'center ' + (item.pos || '50%');
           var cap = fig.querySelector('figcaption');
           if (cap) cap.textContent = item.cap;
           img.style.opacity = '1';
@@ -182,6 +184,11 @@
       swapCell(h.cell, h.old);
     };
 
+    // troca em lote: 3 celulas por vez, tanto no automatico quanto nas setas
+    var BATCH = 3;
+    var nextBatch = function () { for (var k = 0; k < BATCH; k++) nextSwap(); };
+    var prevBatch = function () { for (var k = 0; k < BATCH; k++) prevSwap(); };
+
     // roda so com a galeria na tela e a aba visivel
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -193,8 +200,8 @@
 
     if (!reduced) {
       setInterval(function () {
-        if (!paused && inView && !document.hidden) nextSwap();
-      }, 3400);
+        if (!paused && inView && !document.hidden) nextBatch();
+      }, 2000);
     }
 
     // hover pausa; clique nas setas pausa por 9s (nao brigar com o usuario)
@@ -209,8 +216,8 @@
 
     var btnNext = document.getElementById('galNext');
     var btnPrev = document.getElementById('galPrev');
-    if (btnNext) btnNext.addEventListener('click', function () { nextSwap(); hold(); });
-    if (btnPrev) btnPrev.addEventListener('click', function () { prevSwap(); hold(); });
+    if (btnNext) btnNext.addEventListener('click', function () { nextBatch(); hold(); });
+    if (btnPrev) btnPrev.addEventListener('click', function () { prevBatch(); hold(); });
   }
 
   /* ---- ANO DO RODAPE (estava fixo em 2024) ---- */
